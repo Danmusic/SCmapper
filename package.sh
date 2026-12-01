@@ -38,7 +38,7 @@ TXT
 mkdir -p "$HERE/dist"
 OUT="$HERE/dist/SCmapper-$VER.zip"
 rm -f "$OUT"
-( cd "$STAGE" && ditto -c -k --keepParent SCmapper "$OUT" )
+( cd "$STAGE" && ditto -c -k --norsrc --noextattr --noqtn --noacl --keepParent SCmapper "$OUT" )   # no hidden ._ files in the zip
 grep -qx 'dist/' "$HERE/.gitignore" || echo 'dist/' >> "$HERE/.gitignore"
 echo "Done: $OUT"
 open -R "$OUT"

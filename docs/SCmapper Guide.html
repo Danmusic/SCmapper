@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SCmapper Guide</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Inter+Tight:wght@600;700&display=swap" rel="stylesheet">
+<style>
+/* Same look as the C1 MIDI Guide: dark panel, rounded cards, orange accent */
+:root{color-scheme:dark;--bg:#1C1D21;--panel:#222429;--card:#2A2C32;--line:#3A3C43;--ink:#E8E8EA;--sub:#9A9BA1;--dim:#6E7076;--sel:#F2A65A;--green:#00E65A;--yellow:#FFC800}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;background:var(--bg);color:var(--ink)}
+body{font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(20px,3vw,44px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+h1{font:700 clamp(32px,4.4vw,48px)/1.05 "Inter Tight",Inter,sans-serif;letter-spacing:-.02em;margin:0 0 10px}
+h2{font:700 24px/1.15 "Inter Tight",Inter,sans-serif;letter-spacing:-.01em;margin:0 0 8px}
+p{margin:0 0 12px;max-width:72ch}
+.lead{color:var(--sub);font-size:17px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+.box{background:var(--panel);border-radius:14px;padding:18px}
+.box ul,.box ol{margin:8px 0 0;padding-left:20px}
+.box li{margin:5px 0}
+.k{display:inline-block;background:var(--card);border:1px solid var(--line);border-radius:6px;padding:0 7px;font-size:14px;white-space:nowrap}
+.dot{display:inline-block;width:11px;height:11px;border-radius:50%;vertical-align:-1px;margin-right:5px}
+.warn{border-left:3px solid var(--sel);padding-left:12px;color:var(--sub)}
+.note{color:var(--dim);font-size:13px;margin-top:22px}
+@media(max-width:900px){.grid{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<section class="band"><div class="wrap">
+  <h1>SCmapper</h1>
+  <p class="lead">Make your own parameter maps for Softube Console 1. SCmapper opens a VST3 plugin (or an existing map file), lets you decide which Console 1 control each plugin parameter belongs to, and saves a map file that Console 1 reads.</p>
+  <p class="note" style="margin-top:0">SCmapper is not made by or affiliated with Softube. Map files are plain JSON in the format Console 1 already reads.</p>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap grid">
+ <div class="box"><h2>Quick start</h2>
+  <ol>
+   <li>In the left panel choose a vendor and a plugin, then press <span class="k">Load plugin...</span>. <span class="k">Scan for plugins</span> finds newly installed ones. <span class="k">Open JSON...</span> opens an existing map file instead. <span class="k">Show maps folder</span> opens the SCMaps folder in Finder, where you can copy the maps for your own backup or delete one.</li>
+   <li>Press <span class="k">+</span> to add a map (one per mapType: EQ, Comp, Shape, ...). Choose whether it starts with the plugin's own values or copies the values of the shown map.</li>
+   <li>Pick a <b>mapsTo</b> for each parameter in the table, or use <span class="k">LEARN</span> (below).</li>
+   <li>Fill in mapName, mapType and displayName on the right, then <span class="k">Save...</span>.</li>
+  </ol>
+ </div>
+ <div class="box"><h2>The window</h2>
+  <ul>
+   <li><b>Left:</b> the plugin and map lists, with search and vendor filter.</li>
+   <li><b>Top:</b> <span class="k">Open plugin GUI</span>, <span class="k">LEARN</span>, a table filter, the <span class="k">?</span> help button, undo/redo and Save. Press <span class="k">?</span> and move the mouse over anything to see what it does.</li>
+   <li><b>Middle:</b> one tab per map and the parameter table. Values in orange differ from the plugin's own defaults.</li>
+   <li><b>Right:</b> last id, mapName, mapType, displayName and the other map fields, plus the meters.</li>
+   <li>The status line at the bottom tells what the app has just done.</li>
+  </ul>
+ </div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap grid">
+ <div class="box"><h2>LEARN</h2>
+  <p>Map parameters by touching the plugin instead of scrolling the table.</p>
+  <ol>
+   <li>Open the plugin GUI, then press <span class="k">LEARN</span>. A window with the Console 1 layout appears; you can move and resize it.</li>
+   <li>Click a control in the grid. It turns <span class="dot" style="background:var(--sel)"></span>orange and shows "...", meaning it is waiting.</li>
+   <li>Move the parameter in the plugin. The control turns <span class="dot" style="background:var(--green)"></span>green and shows the id it got.</li>
+  </ol>
+  <ul>
+   <li>The yellow <span class="k">Shift</span> button switches the grid to the Shift functions: same layout, press it before you choose a control. Hard Gate is Shift + Gate.</li>
+   <li>Click a green control to re-assign it. Option-click clears it.</li>
+   <li>LEARN only sets the mapsTo. The values in the table do not change while it is open, and the plugin's controls go back to the table's values when you close LEARN. To take values from the plugin, use <span class="k">Open plugin GUI</span> without LEARN.</li>
+   <li>The grid follows the mapType of the shown map (Filter, Shape, Drive, Comp, EQ).</li>
+  </ul>
+ </div>
+ <div class="box"><h2>Console 1 limits to know</h2>
+  <ul>
+   <li><b>Ids go up to 999</b> (998 when FakeThreshold is on). SCmapper warns when a save would go past that; "last id" decides how many parameters are written.</li>
+   <li>Trailing parameters that are MIDI CC in the plugin are trimmed from the end of the list.</li>
+   <li><b>External S/C</b> is left as it is when values are reset (Comp and Shape maps), so it keeps receiving the side-chain from Console 1.</li>
+   <li>Give every map of the same mapType its own displayName. If Softube already ships a map for the plugin, choose a mapName and displayName that differ from theirs.</li>
+  </ul>
+  <p class="warn" style="margin-top:12px">Console 1 reads every .json file in its SCMaps folder and only accepts the exact format SCmapper writes. Do not put other files in that folder.</p>
+ </div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap grid">
+ <div class="box"><h2>Keeping a file correct</h2>
+  <ul>
+   <li>Opening a plugin for a map file checks the file against the plugin. If ids or names differ, <span class="k">Fix from plugin...</span> shows what would change (id and name, found by paramId) and does nothing until you press Apply.</li>
+   <li>Yellow cells are missing fields. <span class="k">Complete from plugin...</span> fills them in, again with a preview first.</li>
+   <li><span class="k">Reset values to defaults...</span> and <span class="k">Restore from backup...</span> sit in the top bar.</li>
+   <li><span class="k">⌘Z</span> undoes any change. Nothing is written until you press Save.</li>
+  </ul>
+ </div>
+ <div class="box"><h2>Editing values</h2>
+  <ul>
+   <li>Click a value and type, or drag up and down. With the plugin GUI open the table and the plugin follow each other. Esc cancels typing.</li>
+   <li><span class="k">Copy map</span> / <span class="k">Paste map</span> move a map between tabs or files.</li>
+   <li>Drop a .json file on the window to open it.</li>
+  </ul>
+ </div>
+ <p class="note" style="margin-top:16px">Softube and Console 1 are trademarks of Softube AB. VST is a registered trademark of Steinberg Media Technologies GmbH. SCmapper is free software under the MIT License.</p>
+</div></section>
+
+</body>
+</html>

@@ -1,0 +1,7 @@
+SCmapper.app/
+*.bak
+.DS_Store
+._*
+dist/
+patches/
+BUILD
